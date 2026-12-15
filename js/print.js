@@ -98,12 +98,16 @@ function buildReceiptHtml(o, s) {
 }
 
 // أرقام الدفع (إنستاباي والمحفظة) عشان العميل يقدر يحوّل
+// أكتر من رقم في نفس الخانة: بينهم فاصلة أو سطر جديد
+function payNumbers(v) {
+    return String(v || '').split(/[,،;\n]+/).map(x => x.trim()).filter(Boolean);
+}
 function receiptPayInfoHtml(s, o) {
     const p = (s && s.payinfo) || {};
-    if (p.show_on_receipt === false || (!p.instapay && !p.wallet)) return '';
+    if (p.show_on_receipt === false || (!payNumbers(p.instapay).length && !payNumbers(p.wallet).length)) return '';
     return `<div class="line"></div><div class="c b">${o.status === 'closed' ? 'للدفع المرة القادمة' : 'يمكنك الدفع عن طريق تحويل'}</div>
-        ${p.instapay ? `<div class="c">إنستاباي: <b>${uiEsc(p.instapay)}</b></div>` : ''}
-        ${p.wallet ? `<div class="c">${uiEsc(p.wallet_name || 'محفظة')}: <b>${uiEsc(p.wallet)}</b></div>` : ''}
+        ${payNumbers(p.instapay).map(n => `<div class="c">إنستاباي: <b>${uiEsc(n)}</b></div>`).join('')}
+        ${payNumbers(p.wallet).map(n => `<div class="c">${uiEsc(p.wallet_name || 'محفظة')}: <b>${uiEsc(n)}</b></div>`).join('')}
         ${o._payqr ? `<div class="c"><img src="${o._payqr}" style="width:24mm;height:24mm"></div><div class="c">امسح الرمز للدفع عبر إنستاباي</div>` : ''}`;
 }
 

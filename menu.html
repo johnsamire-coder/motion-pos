@@ -269,12 +269,14 @@
         // أرقام الدفع: إنستاباي والمحفظة، بزرار نسخ
         function payInfoHtml() {
             const p = M.payinfo || {};
-            if (!p.instapay && !p.wallet) return '';
+            // أكتر من رقم في نفس الخانة: بينهم فاصلة أو سطر جديد
+            const nums = v => String(v || '').split(/[,،;\n]+/).map(x => x.trim()).filter(Boolean);
+            if (!nums(p.instapay).length && !nums(p.wallet).length) return '';
             const row = (label, val, link) => `<div class="payrow"><div><div class="muted" style="font-size:12px">${esc(label)}</div><div class="payval">${esc(val)}</div></div>
                 <div style="display:flex;gap:6px">${link ? `<a class="paybtn" href="${esc(link)}" target="_blank" rel="noopener">ادفع</a>` : ''}<button class="paybtn" onclick="copyText('${esc(val)}', this)">نسخ</button></div></div>`;
             return `<div class="paybox"><h3>💳 يمكنك الدفع عن طريق تحويل</h3>
-                ${p.instapay ? row('إنستاباي', p.instapay, /^https?:\/\//.test(p.instapay_link || '') ? p.instapay_link : '') : ''}
-                ${p.wallet ? row(p.wallet_name || 'محفظة', p.wallet, '') : ''}
+                ${nums(p.instapay).map(n => row('إنستاباي', n, /^https?:\/\//.test(p.instapay_link || '') ? p.instapay_link : '')).join('')}
+                ${nums(p.wallet).map(n => row(p.wallet_name || 'محفظة', n, '')).join('')}
                 <p class="muted" style="font-size:12px;margin:6px 2px 0">بعد التحويل وري الويتر أو الكاشير رسالة التحويل 🙏</p></div>`;
         }
         function copyText(t, btn) {
