@@ -13,6 +13,6 @@ BK="$ARCH/makany_owner1_until_$(date +%F_%H%M).dump"
 sudo -u postgres /usr/lib/postgresql/17/bin/pg_dump -p 5433 -Fc motionpos > "$BK"
 chmod 600 "$BK"
 # the archive must be readable before anything is deleted
-sudo -u postgres /usr/lib/postgresql/17/bin/pg_restore --list "$BK" > /dev/null
+/usr/lib/postgresql/17/bin/pg_restore --list "$BK" > /dev/null
 echo "[OK]   Archive of the old data: $BK ($(du -h "$BK" | cut -f1))"
 sudo -u postgres psql -X -p 5433 -d motionpos < "$DIR/makany_new_tenant_reset.sql"
