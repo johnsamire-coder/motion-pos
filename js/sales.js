@@ -8,7 +8,7 @@ const SALES_ACTION_NAMES = { SEND_TO_KITCHEN: 'فتح الطلب وإرساله 
     CLOSE_ORDER: 'دفع وإغلاق', REFUND_ORDER: 'مرتجع', REFUND: 'مرتجع', MERGE_ORDERS: 'دمج طلب فيه', MERGED_INTO: 'تم دمجه في طلب آخر',
     SPLIT_ORDER: 'تقسيم', SPLIT_FROM: 'طلب ناتج عن تقسيم', TRANSFER_TABLE: 'نقل طاولة', UPDATE_ORDER_INFO: 'تعديل بيانات الطلب',
     VOID_ITEM: 'إلغاء صنف', VOID_ITEM_CANCEL_ORDER: 'إلغاء صنف (تم إلغاء الطلب)' };
-const SALES_STATION_NAMES = { kitchen: 'المطبخ', bar: 'البار', shisha: 'الشيشة' };
+const SALES_STATION_NAMES = { kitchen: 'المطبخ', bar: 'البار', shisha: 'الشيشة', none: 'بدون تحضير' };
 
 let salesState = { tab: 'orders', from: null, to: null, branch: '', branches: [], filters: { status: 'all', order_type: '', waiter_id: '', cashier_id: '', search: '', late_only: false },
     last: null, timing: null };

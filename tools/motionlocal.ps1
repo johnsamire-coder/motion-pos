@@ -79,8 +79,9 @@ $Files = [ordered]@{
   'supabase\migrations\044_operating_supplies.sql'           = 'b20efed343a3a275'
   'supabase\migrations\045_audit_log.sql'                    = 'dda838dcc003cb17'
   'supabase\migrations\046_sales_day_is_payment_day.sql'     = '4685734ceae20ef5'
+  'supabase\migrations\047_no_prep_items.sql'                 = 'd13ef2973a773cd2'
 }
-$LastVersion = '046'
+$LastVersion = '047'
 
 function Ok($m)   { Write-Host "[OK]   $m" -ForegroundColor Green }
 function Info($m) { Write-Host "[..]   $m" -ForegroundColor Cyan }

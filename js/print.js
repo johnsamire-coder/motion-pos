@@ -36,7 +36,7 @@ function receiptPageCss() {
 
 const PRINT_TYPE_NAMES = { dine_in: 'صالة', takeaway: 'تيك أواي', delivery: 'توصيل', pickup: 'استلام' };
 const PRINT_METHOD_NAMES = { cash: 'كاش', card: 'كارت', instapay: 'إنستاباي', wallet: 'محفظة', on_account: 'آجل' };
-const PRINT_STATION_NAMES = { kitchen: 'المطبخ', bar: 'البار', shisha: 'الشيشة' };
+const PRINT_STATION_NAMES = { kitchen: 'المطبخ', bar: 'البار', shisha: 'الشيشة', none: 'بدون تحضير' };
 
 // دمج الأصناف المتكررة في سطر واحد (شاي 1 + شاي 2 + شاي 15 = شاي 18)
 // بيتدمج بس الصنف اللي ليه نفس السعر ونفس الإضافات ونفس الملاحظة
@@ -169,7 +169,7 @@ async function printStationTicket(orderId, station) {
 async function printKitchenTickets(orderId) {
     const res = await loadPrintData(orderId);
     if (!res) return;
-    const stations = [...new Set((res.order.items || []).map(i => i.station))];
+    const stations = [...new Set((res.order.items || []).map(i => i.station))].filter(st => st !== 'none'); // بدون تحضير: مفيش ورقة
     const html = stations.map(st => buildKitchenTicketHtml(res.order, st)).filter(Boolean).join('<div style="page-break-after:always"></div>');
     if (html) printHtml(html, receiptPageCss());
 }

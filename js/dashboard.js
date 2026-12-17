@@ -7,7 +7,7 @@ const DASH_BAD = '#e34948';
 const DASH_WEEKDAYS = ['الأحد', 'الاثنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 const DASH_TYPES = { dine_in: 'صالة', takeaway: 'تيك أواي', delivery: 'توصيل', pickup: 'استلام' };
 const DASH_METHODS = { cash: 'كاش', card: 'كارت', instapay: 'إنستاباي', wallet: 'محفظة', on_account: 'آجل' };
-const DASH_STATIONS = { kitchen: 'المطبخ', bar: 'البار', shisha: 'الشيشة' };
+const DASH_STATIONS = { kitchen: 'المطبخ', bar: 'البار', shisha: 'الشيشة', none: 'بدون تحضير' };
 
 let dashState = { range: 'today', from: null, to: null, branch: null, data: null, charts: [], tab: 'overview', timer: null, pnl: null, month: null };
 

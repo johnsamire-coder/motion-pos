@@ -86,7 +86,9 @@ function set2RenderAll() {
         `<p class="text-[11px] text-slate-500 font-bold mt-2">🔥 الزحام: عند وصول عدد الطلبات المفتوحة في المحطة إلى هذا الرقم، يُضاف هذا القدر من الدقائق إلى أي طلب جديد قبل اعتباره متأخرًا، وتكتب الشاشة "زحمة". مثال: البار 8 طلبات و5 دقائق.</p>
          <div class="mt-4 border-t pt-3"><p class="text-xs font-black mb-2">كل قسم في القائمة يُرسل إلى محطة تحضير</p>
          ${uiTable(set2.data.categories, [{ label: 'القسم', key: 'name' }, { label: 'المكان', render: c => `<select onchange="set2Station('${c.id}', this.value)" class="${uiInputClass()}">
-            ${[['kitchen', 'مطبخ'], ['bar', 'بار'], ['shisha', 'شيشة']].filter(([v]) => (set2.settings.kds.stations || []).includes(v) || c.station === v).map(([v, l]) => `<option value="${v}" ${c.station === v ? 'selected' : ''}>${l}${(set2.settings.kds.stations || []).includes(v) ? '' : ' (مغلق! لن تظهر الأصناف)'}</option>`).join('')}</select>` }], 'لا توجد أقسام')}</div>`, '', 'kdscfg');
+            ${[['kitchen', 'مطبخ'], ['bar', 'بار'], ['shisha', 'شيشة']].filter(([v]) => (set2.settings.kds.stations || []).includes(v) || c.station === v).map(([v, l]) => `<option value="${v}" ${c.station === v ? 'selected' : ''}>${l}${(set2.settings.kds.stations || []).includes(v) ? '' : ' (مغلق! لن تظهر الأصناف)'}</option>`).join('')}
+            <option value="none" ${c.station === 'none' ? 'selected' : ''}>بدون تحضير (مية، كانز...)</option></select>` }], 'لا توجد أقسام')}
+         <p class="text-[11px] text-slate-500 font-bold mt-2">💧 «بدون تحضير»: أصناف القسم ده (زي المية والكانز) مش بتروح لأي شاشة تحضير، وبتبقى جاهزة أول ما تتطلب.</p></div>`, '', 'kdscfg');
     set2Form('waiter_qr', 'الويتر وقائمة الـ QR', [['qr_enabled', 'تفعيل قائمة الـ QR', 'bool'], ['qr_ordering', 'يستطيع العميل الطلب بنفسه من القائمة (والويتر يؤكد)', 'bool'],
         ['qr_call_waiter', 'زر نداء الويتر', 'bool'], ['qr_request_bill', 'زر طلب الحساب', 'bool'], ['qr_show_prices', 'الأسعار تظهر في القائمة', 'bool'],
         ['qr_welcome', 'جملة الترحيب أول القائمة', 'text'],
@@ -265,7 +267,7 @@ async function set2SaveForm(section) {
     if (section === 'kds' && Array.isArray(data.stations) && data.stations.length) {
         const target = data.stations.includes('bar') ? 'bar' : data.stations[0];
         for (const c of (set2.data.categories || [])) {
-            if (!data.stations.includes(c.station || 'kitchen')) { await set2Station(c.id, target); c.station = target; }
+            if (c.station !== 'none' && !data.stations.includes(c.station || 'kitchen')) { await set2Station(c.id, target); c.station = target; }
         }
     }
     await set2Save(section, data);

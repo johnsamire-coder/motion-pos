@@ -4,7 +4,7 @@
 
 let ma = { data: null, cat: 'all', search: '', ed: null, imgCache: {} };
 
-const MA_STATIONS = [['kitchen', 'المطبخ 👨‍🍳'], ['bar', 'البار 🍹'], ['shisha', 'الشيشة 💨']];
+const MA_STATIONS = [['kitchen', 'المطبخ 👨‍🍳'], ['bar', 'البار 🍹'], ['shisha', 'الشيشة 💨'], ['none', 'بدون تحضير (مية، كانز...) 💧']];
 const MA_SMALL_UNITS = { 'كيلو': ['جرام', 1000], 'لتر': ['مللي', 1000] };
 
 // وصفات مقترحة لأشهر الأصناف (نقطة بداية بس، وانت تعدّل المقادير على حسب المحل)
