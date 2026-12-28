@@ -180,7 +180,8 @@ SQL
 db-uri = "postgres://authenticator:$AU@127.0.0.1:$PGPORT/$DB"
 db-schemas = "public"
 db-anon-role = "anon"
-db-pool = 10
+db-pool = 20
+db-pool-acquisition-timeout = 20
 server-host = "127.0.0.1"
 server-port = $API_PORT
 CONF
