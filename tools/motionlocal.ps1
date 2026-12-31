@@ -80,8 +80,9 @@ $Files = [ordered]@{
   'supabase\migrations\045_audit_log.sql'                    = 'dda838dcc003cb17'
   'supabase\migrations\046_sales_day_is_payment_day.sql'     = '4685734ceae20ef5'
   'supabase\migrations\047_no_prep_items.sql'                 = 'd13ef2973a773cd2'
+  'supabase\migrations\048_fast_month_pnl.sql'                = 'd8476c852507b8fc'
 }
-$LastVersion = '047'
+$LastVersion = '048'
 
 function Ok($m)   { Write-Host "[OK]   $m" -ForegroundColor Green }
 function Info($m) { Write-Host "[..]   $m" -ForegroundColor Cyan }
