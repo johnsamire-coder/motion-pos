@@ -44,14 +44,18 @@ async function loadDashboardScreen() {
         dashState.timer = setInterval(() => {
             const v = document.getElementById('view-dashboard-workspace');
             if (v && !v.classList.contains('hidden') && dashState.tab === 'overview' && currentUser) dashLoad(true);
-        }, 60000);
+        }, 180000);
     }
 }
 
 async function dashLoad(quiet = false) {
+    // التحديث التلقائي ما يبعتش طلب جديد والقديم لسه شغال (كانوا بيتراكموا ويقفلوا اتصالات السيرفر)
+    if (quiet && dashState.loading) return;
+    dashState.loading = true;
     let res;
     try { res = await serverRpc('dashboard_secure', { p_from: dashState.from, p_to: dashState.to, p_branch_id: dashState.branch }); }
     catch (err) { if (!quiet) showToast(err.message || 'تعذر تحميل لوحة التحكم', 'error'); return; }
+    finally { dashState.loading = false; }
     if (!res || res.ok === false) { if (!quiet) showToast(serverReasonMessage(res, 'تعذر تحميل لوحة التحكم'), 'error'); return; }
     dashState.data = res;
     dashRender();
